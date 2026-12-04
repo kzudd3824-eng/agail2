@@ -26,8 +26,6 @@
   \centering
   \vspace*{50mm}
   {\Huge\bfseries アジャイル2 実験報告書\par}
-  \vspace{15mm}
-  {\Large ニューラルネットワーク重みデータの疎行列圧縮による\\[0.5em]Arduino上での推論\par}
   \vfill
   {\Large 25G1066\quad 塩野一樹\par}
   \vspace{8mm}
@@ -186,7 +184,7 @@ CSR形式の方が小さくなる条件は$5N + 4H + 12 < 4H^2 + 24H$であり�
 以下に実験の流れと図\ref{fig:flow}にフローチャートを示す．
 
 \begin{enumerate}
-  \item 予備実験の結果をもとに読み取り方法を改善し，学習データ（3$\times$3および6$\times$4チャート，計33色）を取り直す．
+  \item 学習データ（3$\times$3および6$\times$4チャート，計33色）を取る．
   \item 隠れ層の次元$H=40, 60, 100, 200$でニューラルネットワークを学習させる．
   \item 重みのうち絶対値がしきい値$\theta=0.005$未満の成分を0とし，CSR形式でArduino用のヘッダファイルに出力する．
   \item Arduino上で3$\times$3チャートを読み取り，MSE，推論時間，メモリ使用量を測定する．
@@ -197,7 +195,7 @@ CSR形式の方が小さくなる条件は$5N + 4H + 12 < 4H^2 + 24H$であり�
   \centering
   % report.md の Mermaid を mermaid-cli で PDF 化したもの
   \includegraphics[height=0.72\textheight]{flow.pdf}
-  \caption{実験の流れ}
+  \caption{実験のフローチャート}
   \label{fig:flow}
 \end{figure}
 
@@ -281,10 +279,10 @@ void csr_layer(const float *val, const uint8_t *col, const uint16_t *row_ptr,
 圧縮の影響は，同じ読み取り値に対する圧縮なしとCSRのMSEの差で評価した．
 $H \leq 60$では比較モードにより，同一の読み取り値で圧縮なしとCSRの両方をArduino上で推論した．
 $H \geq 100$では圧縮なしの重みがArduinoに載らないため，各回で記録した入力値を同じ学習結果の圧縮なしモデルにPC上で入力して求めた．
-PC上で計算したCSRモデルの出力はArduinoの出力と全画素で最大1階調の差で一致したため，PC上の計算はArduinoと同等とみなせる．
+PC上で計算したCSRモデルの出力はArduinoの出力と全画素で最大4階調の差で一致したため，PC上の計算はArduinoと同等とみなせる．
 
 実行速度は，\texttt{predict()}の直前・直後に\texttt{micros()}を置き，1画素あたりの推論時間を測定した．
-メモリ使用量は，式(\ref{eq:mdense})(\ref{eq:mcsr})による手計算と，Arduino IDE（arduino-cli）のコンパイル結果で確認した．
+メモリ使用量は，式(\ref{eq:mdense})(\ref{eq:mcsr})による手計算と，Arduino IDEのコンパイル結果で確認した．
 
 \subsection{実験条件}
 \begin{table}[H]
