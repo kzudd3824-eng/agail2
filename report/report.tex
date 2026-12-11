@@ -260,7 +260,6 @@ CSR形式の方が小さくなる条件は$5N + 4H + 12 < 4H^2 + 24H$であり�
 \end{equation}
 値\texttt{val}は\texttt{float}，列番号\texttt{col}は\texttt{uint8\_t}，行の開始位置\texttt{row\_ptr}は\texttt{uint16\_t}とした．
 \texttt{col}を\texttt{uint8\_t}としたため，$H \leq 256$の範囲でのみ正しく動作する．
-配列には\texttt{const}を付け，フラッシュメモリに配置されるようにした．
 変換にはノートブックに追加した次の関数を用いた．
 
 \begin{lstlisting}[language=Python]
@@ -270,9 +269,9 @@ def to_csr_arrays(W, name, th):
     val = ", ".join(f"{v:.8g}" for v in m.data)
     col = ", ".join(str(c) for c in m.indices)
     ptr = ", ".join(str(p) for p in m.indptr)
-    return (f"const float {name}_val[] = {{{val}}};\n"
-            f"const uint8_t {name}_col[] = {{{col}}};\n"
-            f"const uint16_t {name}_ptr[] = {{{ptr}}};\n"), m.nnz
+    return (f"float {name}_val[] = {{{val}}};\n"
+            f"uint8_t {name}_col[] = {{{col}}};\n"
+            f"uint16_t {name}_ptr[] = {{{ptr}}};\n"), m.nnz
 \end{lstlisting}
 
 \subsection{Arduino側の推論の実装}
